@@ -23,7 +23,7 @@ IMAGE_COOLDOWN_SECONDS: 20 # Segundos que un usuario debe esperar entre imagen e
 
 LANGUAGE: en # Specify the language code (check 'lang' folder for valid codes)
 
-DEFAULT_INSTRUCTION: assist # Specify the instruction prompt to use (check 'instructions' folder for valid prompts)
+DEFAULT_INSTRUCTION: luna # Specify the instruction prompt to use (check 'instructions' folder for valid prompts)
 # To add custom prompts, create a .txt file like 'custom.txt' in `instructions` folder and set INSTRUCTIONS as 'custom'
 
 Discord: https://discord.gg/6MT3CZauT8
@@ -49,8 +49,8 @@ PRESENCES:
 AUTO_RESPONSES:
   # Frases que, si aparecen en el mensaje, el bot responde con un texto fijo
   # (y opcionalmente una imagen/gif/video) sin pasar por la IA.
-  "mayordomo saluda": "¡Hola! ¿En qué puedo ayudarte hoy?"
-  "buenos dias mayordomo":
+  "Nayeli saluda": "¡Hola!"
+  "buenos dias nayeli":
     - "¡Buen día! ☀️"
     - "¡Buenos días! Que tengas un excelente día."
 # Agregá acá las frases que quieras, en minúscula (la comparación ignora mayúsculas).
