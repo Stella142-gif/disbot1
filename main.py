@@ -2,6 +2,7 @@ import os
 from typing import Any
 
 import discord
+from aiohttp import web
 from discord.ext import commands
 from dotenv import load_dotenv
 
@@ -9,6 +10,32 @@ from cogs import COMMANDS, EVENT_HANDLERS
 from bot_utilities.config_loader import config
 
 load_dotenv('.env')
+
+
+async def start_health_server() -> None:
+    """
+    Mini servidor HTTP para plataformas como Render que, si el servicio es
+    un "Web Service", exigen que el proceso escuche en un puerto (variable
+    de entorno PORT). Sin esto, Render marca el deploy como fallido
+    ("No open ports detected") y reinicia el bot una y otra vez.
+    Solo se activa si existe la variable PORT, así que en tu PC no hace nada.
+    """
+    port = os.getenv('PORT')
+    if not port:
+        return
+
+    async def health(_request: web.Request) -> web.Response:
+        return web.Response(text="OK")
+
+    app = web.Application()
+    app.router.add_get('/', health)
+    app.router.add_get('/health', health)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', int(port))
+    await site.start()
+    discord.client._log.info(f"Health server escuchando en el puerto {port}")
+
 
 class AIBot(commands.AutoShardedBot):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -18,6 +45,9 @@ class AIBot(commands.AutoShardedBot):
             super().__init__(shard_count=1, *args, **kwargs)
 
     async def setup_hook(self) -> None:
+        # Primero el servidor de salud, para que Render detecte el puerto
+        # lo antes posible, antes de cargar cogs y sincronizar comandos.
+        await start_health_server()
         for cog in COMMANDS:
             cog_name = cog.split('.')[-1]
             discord.client._log.info(f"Loaded Command {cog_name}")
