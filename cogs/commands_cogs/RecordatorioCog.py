@@ -66,7 +66,7 @@ class RepetirCog(commands.Cog):
     )
     @discord.app_commands.describe(
         mensaje="Texto a enviar (máx. 2000 caracteres)",
-        intervalo="Segundos entre envíos (5 a 86400)",
+        intervalo="Segundos entre envíos (1 a 86400)",
         veces="Cuántas veces (máximo 100)",
     )
     @commands.is_owner()
