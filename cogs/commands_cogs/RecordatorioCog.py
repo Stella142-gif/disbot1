@@ -9,7 +9,7 @@ from bot_utilities.config_loader import load_active_channels
 logger = logging.getLogger(__name__)
 
 # Límites para no saturar canales ni chocar con los rate limits de Discord
-INTERVALO_MINIMO = 5          # segundos
+INTERVALO_MINIMO = 1          # segundos
 INTERVALO_MAXIMO = 86_400     # 24 horas
 VECES_MAXIMO = 100
 MAX_MENSAJE_LEN = 2000
